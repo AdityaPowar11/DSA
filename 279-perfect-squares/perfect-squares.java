@@ -1,26 +1,37 @@
 import java.util.Arrays;
 
 class Solution {
-    Boolean isPerfect(int n){
-        int sq = (int)Math.sqrt(n);
-        return sq*sq ==n;
+
+    int helper(int n, int i,int[][]dp) {
+        if (n == 0 )return 0;
+        if (i * i > n)
+            return Integer.MAX_VALUE;
+
+        if(dp[n][i]!=-1)return dp[n][i];
+
+        int pick = helper(n - i * i, i,dp);
+
+        if (pick != Integer.MAX_VALUE) {
+            pick = 1 + pick;
+        }
+        int skip = helper(n, i + 1,dp);
+
+        return dp[n][i] = Math.min(pick, skip);
     }
 
     public int numSquares(int n) {
 
-        int[] dp = new int[n + 1];
-        for(int i=1;i<=n;i++){
-            if(isPerfect(i)) dp[i]=1;
-            else{
-                int min = Integer.MAX_VALUE;
-                for(int j=1;j*j<=i;j++){
-                    int count = dp[j*j] + dp[i-j*j];
-                    min = Math.min(min,count); 
-                }
-                dp[i]=min;
+        if(n==1)return 1;
+
+        int[][] dp = new int[n+1][(n/2) + 1];
+
+        for(int i =0;i<dp.length;i++){
+            for(int j =0;j<dp[0].length;j++){
+                dp[i][j] =-1;
             }
         }
 
-        return dp[n];
+        return helper(n, 1,dp);
+
     }
 }
