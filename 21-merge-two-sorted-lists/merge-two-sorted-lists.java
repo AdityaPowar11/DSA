@@ -33,16 +33,9 @@ class Solution {
 
         }
 
-        if(temp1 == null ){
-            dummy.next = temp2;
-            return temp.next;
-        }
-        else{
-            dummy.next =temp1;
-            return temp.next;
-        }
+      dummy.next = (temp1 != null) ? temp1 : temp2;
 
+        return temp.next;
 
-        
     }
 }
