@@ -1,32 +1,48 @@
 class Solution {
 
-    long coin(int i ,int amount ,int[]coins,long[][]dp){
-        if(i==coins.length){
+
+    long coin(int[] coins,int amount,int idx,long[][]dp){
+
+        if(idx==coins.length){
             if(amount==0)return 0;
-            else return Integer.MAX_VALUE;
+            else{
+                return Integer.MAX_VALUE;
+            }
         }
 
-        if(dp[i][amount]!=-1)return dp[i][amount];
+        if(dp[idx][amount]!=-1)return dp[idx][amount];
 
-        long skip = coin(i+1,amount,coins,dp);
-        if(amount-coins[i]<0)return dp[i][amount] = skip;
+        long skip = coin(coins,amount,idx+1,dp);
 
-        long take = 1 + coin(i,amount - coins[i],coins,dp);
-        return dp[i][amount] = Math.min(skip,take);
+        if(coins[idx]>amount) return dp[idx][amount] = skip;
+
+        long pick = 1 + coin(coins,amount-coins[idx],idx,dp);
+
+        return dp[idx][amount] = Math.min(skip,pick);
 
     }
 
+
+
     public int coinChange(int[] coins, int amount) {
 
-        long [][] dp = new long[coins.length][amount+1];
+        if(amount==0)return 0;
 
-        for(int i =0;i<dp.length;i++)
-            for(int j=0;j<dp[0].length;j++)dp[i][j]=-1;
 
-    
-    int ans = (int) coin(0 ,amount ,coins,dp);
-    if(ans==Integer.MAX_VALUE)return -1;
-    return ans;
-        
+        long dp[][] = new long[coins.length][amount+1];
+
+        for(int i =0;i<dp.length;i++){
+            for(int j=0;j<dp[0].length;j++){
+                dp[i][j] = -1;
+            }
+        }
+
+
+        long ans = coin(coins,amount,0,dp);
+
+        if(ans==Integer.MAX_VALUE)return -1;
+
+        return (int)ans;
+
     }
 }
