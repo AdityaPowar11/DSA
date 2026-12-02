@@ -16,39 +16,23 @@
 class Solution {
 
 
+    void inorder(TreeNode root,List<Integer> ans){
+
+        if(root==null)return;
+
+        inorder(root.left,ans);
+        ans.add(root.val);
+        inorder(root.right,ans);
+    }
+
 
     public List<Integer> inorderTraversal(TreeNode root) {
 
-        TreeNode curr = root;
-        List<Integer> arr = new ArrayList<>();
+        List<Integer> ans = new ArrayList<>();
 
-        while(curr!=null){
+        inorder(root,ans);
 
-            if(curr.left!=null){
-            TreeNode pred=curr.left;
-            
-            while(pred.right!=null && pred.right!=curr){
-                pred = pred.right;
-            }
-            if(pred.right==null){
-                pred.right=curr;
-                curr = curr.left;
-            }
-            else{
-                pred.right =null;
-                arr.add(curr.val);
-                curr = curr.right;
-            }
-            }
-            else{
-                 arr.add(curr.val);
-                 curr = curr.right;
-            }
-
-        }
-
-        return arr;
-
+        return ans;
         
     }
 }
