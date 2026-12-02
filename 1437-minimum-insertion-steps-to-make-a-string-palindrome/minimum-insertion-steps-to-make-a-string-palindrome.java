@@ -1,24 +1,25 @@
 class Solution {
   
     public int minInsertions(String s) {
+
+        int n = s.length();
         StringBuilder s1 = new StringBuilder(s);
-        StringBuilder reversed = new StringBuilder(s).reverse();
+        StringBuilder s2 = new StringBuilder(s).reverse();
 
-        int m = s1.length();
+        int dp[][] = new int[n+1][n+1];
 
-        int[][] dp = new int[m + 1][m + 1];
-
-        for (int i = m - 1; i >= 0; i--) {
-            for (int j = m - 1; j >= 0; j--) {
-                if (s1.charAt(i) == reversed.charAt(j))
-                    dp[i][j] = 1 + dp[i + 1][j + 1];
-                else {
-                    dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+        for(int i=1;i<=n;i++){
+            for(int j=1;j<=n;j++){
+                if(s1.charAt(i-1)==s2.charAt(j-1)){
+                    dp[i][j] = 1 + dp[i-1][j-1];
+                }
+                else{
+                    dp[i][j] = Math.max(dp[i-1][j],dp[i][j-1]);
                 }
             }
         }
 
-        return s.length() - dp[0][0];
+        return n-dp[n][n];
 
         
         
