@@ -1,36 +1,16 @@
 class Solution {
-    static int sum;
-    int ways(int idx,int target,int res,int[]nums,int[][]dp){
-
+    int ways(int[] nums,int target,int idx){
         if(idx==nums.length){
-            if(res==target)return 1;
+            if(target==0)return 1;
             else return 0;
         }
+        int plus = ways(nums,target-nums[idx],idx+1);
+        int minus = ways(nums,target+nums[idx],idx+1);
 
-        if(dp[idx][res+sum]!=-1)return dp[idx][res+sum];
-
-        int add = ways(idx+1,target,res-nums[idx],nums,dp);
-        int sub = ways(idx+1,target,res+nums[idx],nums,dp);
-
-        return dp[idx][res+sum] = add + sub;
-
+        return plus + minus;
     }
-
     public int findTargetSumWays(int[] nums, int target) {  
 
-        
-        sum =0;
-        for(int n :nums){
-            sum+=n;
-        }
-
-        int [][]dp =new int[nums.length][2*sum+1];
-
-        for(int i =0;i<dp.length;i++){
-            for(int j=0;j<dp[0].length;j++)
-            dp[i][j]=-1;
-        }
-
-        return ways(0,target,0,nums,dp);
+        return ways(nums,target,0);
     }
 }
