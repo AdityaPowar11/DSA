@@ -1,40 +1,34 @@
 class Solution {
+
+    Boolean check_palindrome(int i, int j, String s) {
+
+        if (i == j) return true;
+        while (i < j) {
+            if (s.charAt(i) == s.charAt(j)) {
+                i++;
+                j--;
+            } else
+                return false;
+        }
+
+        return true;
+    }
+
     public int countSubstrings(String s) {
 
-        int n = s.length();
-        int i;
-        int j;
         int count = 0;
-        int[][]dp = new int [n][n];
 
-        for (int k = 0; k < n; k++) {
-            i = 0;
-            j = k;
-            while (j < n) {
+        for (int i = 0; i < s.length(); i++) {
+            for (int j = s.length() - 1; j >= i; j--) {
 
-                if (i == j) {
-                    dp[i][j] = 1;
+                if (check_palindrome(i, j, s)) {
                     count++;
-                } else if (j == i + 1) {
-                    if (s.charAt(i) == s.charAt(j)) {
-                        dp[i][j] = 1;
-                        count++;
-                    }
-                } else {
-                    if(s.charAt(i) == s.charAt(j)) {
-                        if(dp[i + 1][j - 1]==1) {
-                            dp[i][j] = 1;
-                            count++;
-                        }
-                    }
                 }
-                i++;
-                j++;
 
             }
-
         }
 
         return count;
+
     }
 }
