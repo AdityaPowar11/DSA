@@ -12,8 +12,8 @@ class Solution {
             s = s/10;
         }
         
-        if(rev==x)return true;
-        return false;
+        
+        return rev==x;
 
         
     }
