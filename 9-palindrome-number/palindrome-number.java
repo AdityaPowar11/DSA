@@ -1,22 +1,19 @@
 class Solution {
     public boolean isPalindrome(int x) {
 
-        String s = x + "";
+        int s = x ;
 
-        int i =0;
-        int j =s.length()-1;
+        if(x<0)return false;
+        int rev =0;
 
-        while(i<j){
-            if(s.charAt(i)==s.charAt(j)){
-                i++;
-                j--;
-            }
-            else{
-                return false;
-            }
+        while(s!=0){
+            int l_d = s%10;
+            rev = (rev*10) + l_d;
+            s = s/10;
         }
-
-        return true;
+        
+        if(rev==x)return true;
+        return false;
 
         
     }
