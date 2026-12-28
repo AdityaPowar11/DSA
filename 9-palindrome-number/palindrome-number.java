@@ -6,7 +6,7 @@ class Solution {
         if(x<0)return false;
         int rev =0;
 
-        while(s!=0){
+        while(s>0){
             int l_d = s%10;
             rev = (rev*10) + l_d;
             s = s/10;
